@@ -1,0 +1,15 @@
+# Supabase
+.branches
+.temp
+
+# dotenvx
+.env.keys
+.env.local
+.env.*.local
+
+# Local Supabase files and secrets
+.branches/
+.temp/
+.env
+.env.*
+!.env.example
