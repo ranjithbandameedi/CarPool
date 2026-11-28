@@ -669,3 +669,88 @@ Do not create production tables until:
 4. Financial ledger model is reviewed.
 5. Security and RLS policies are specified.
 6. SQL migrations are reviewed and tested.
+
+## 17. Intelligent Route Suggestions and Stop Permissions
+
+### Route Suggestions
+
+The application must support route-based suggestions of intermediate towns and useful pickup/drop locations.
+
+Suggestions are generated using a selected routing provider. The provider is not yet finalised.
+
+Suggested locations must be associated with the calculated route and evaluated against configurable detour limits.
+
+### Ride Route Data
+
+Extend the route model with:
+
+#### ride_routes
+- id
+- ride_id
+- route_version
+- origin_latitude
+- origin_longitude
+- destination_latitude
+- destination_longitude
+- route_geometry
+- distance_meters
+- duration_seconds
+- provider
+- is_current
+- created_at
+
+#### ride_stops
+
+Additional fields:
+- stop_source (ORIGIN, DESTINATION, SUGGESTED, HOST_ADDED)
+- allows_pickup
+- allows_dropoff
+- detour_distance_meters
+- estimated_arrival_at
+- is_active
+
+Every stop has an ordered position within its route version.
+
+### Suggested Stops
+
+Suggested locations must be reviewed and explicitly approved by the Host before becoming bookable.
+
+The platform must distinguish between:
+- A suggested town or locality
+- An actual approved pickup/drop location
+- A route stop that is not available for boarding or alighting
+
+### Route Versioning
+
+Published route changes must create a new route version.
+
+Existing bookings must retain their original agreed pickup and drop locations.
+
+Changes affecting confirmed bookings require a controlled change and Guest notification process.
+
+### Segment Booking Validation
+
+A booking must:
+- Use pickup and drop stops belonging to the same published route version.
+- Have pickup order less than drop order.
+- Use a pickup stop that allows pickup.
+- Use a drop stop that allows drop-off.
+- Pass detour and route eligibility checks.
+- Pass the segment-based seat allocation exclusion constraint.
+
+### Fare Calculation
+
+Fare calculation must support origin-to-destination segments rather than assuming every Guest travels the entire Host route.
+
+The fare calculation method and any applicable pricing restrictions remain subject to legal review.
+
+### Open Technical Decisions
+
+- Routing provider selection
+- Map provider selection
+- Route suggestion algorithm
+- Maximum permitted detour
+- Stop discovery radius
+- Pickup/drop location validation
+- Route recalculation cost
+- Route version change approval workflow

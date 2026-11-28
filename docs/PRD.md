@@ -285,3 +285,52 @@ Every stage follows:
 8. Mark the stage complete.
 
 No feature is considered complete merely because its screen looks correct. Its business rules, backend behaviour, error handling and tests must also work.
+
+## 22. Intelligent Route Stops and Flexible Journey Segments
+
+This is an initial-release requirement.
+
+### Host Ride Publishing
+
+After entering the origin and destination, the application should calculate a suggested route and identify useful intermediate towns and locations along it.
+
+The Host can:
+- Review suggested intermediate towns.
+- Select or reject suggested locations.
+- Choose approved pickup, drop-off or both permissions for each stop.
+- Review the updated route on the map.
+- See estimated additional distance and travel time.
+- Confirm the final route before publishing.
+
+Suggestions must be based on actual route data, not arbitrary geographic proximity.
+
+### Route Protection
+
+- Do not allow arbitrary pickup requests that create unreasonable detours.
+- Show route changes and additional travel time transparently.
+- Preserve the Host's original destination.
+- Do not silently change a published route after bookings are confirmed.
+- Route changes affecting existing bookings require appropriate Guest communication and consent.
+
+### Guest Booking
+
+Guests can search for journeys between approved stops on a Host's route.
+
+Only Host-approved pickup and drop-off combinations are bookable.
+
+### Segment-Based Seat Reuse
+
+The same physical seat can be allocated to different Guests when their route segments do not overlap.
+
+Seat allocation must be enforced by trusted backend transactions and database constraints.
+
+### Route Data
+
+The platform must preserve:
+- Ordered route stops
+- Stop coordinates
+- Pickup/drop permissions
+- Route geometry
+- Original and updated route information
+- Estimated distance and duration
+- Approved route version
