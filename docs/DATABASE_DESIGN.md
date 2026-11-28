@@ -754,3 +754,51 @@ The fare calculation method and any applicable pricing restrictions remain subje
 - Pickup/drop location validation
 - Route recalculation cost
 - Route version change approval workflow
+
+## 18. Pickup and Drop-off Location Flexibility
+
+### Booking Location Types
+
+Each booking must record:
+- pickup_location_type
+- dropoff_location_type
+- pickup_stop_id (nullable for custom locations)
+- dropoff_stop_id (nullable for custom locations)
+- pickup_latitude
+- pickup_longitude
+- dropoff_latitude
+- dropoff_longitude
+- pickup_location_name
+- dropoff_location_name
+- additional_distance_meters
+- additional_duration_seconds
+- location_approval_status
+- agreed_at
+
+Location types:
+- APPROVED_STOP
+- NEARBY_LOCATION
+- CUSTOM_REQUEST
+
+### Approval Workflow
+
+Exact approved stops may follow the standard booking workflow.
+
+Nearby and custom locations must be validated by trusted backend logic. Where Host approval is required, the booking must remain pending until approval is received.
+
+The Guest must accept any revised fare before payment confirmation.
+
+### Location Immutability
+
+After booking confirmation, preserve the agreed pickup and drop-off details.
+
+A change must create an auditable booking event and follow the required consent workflow. Never overwrite the original agreed locations silently.
+
+### Security and Validation
+
+- Validate coordinates server-side.
+- Enforce configurable detour limits.
+- Do not expose unnecessary personal location history.
+- Restrict location access to authorised journey participants.
+- Record approval actor and timestamp.
+- Use the routing provider to estimate detour distance and duration.

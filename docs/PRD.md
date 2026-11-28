@@ -334,3 +334,33 @@ The platform must preserve:
 - Original and updated route information
 - Estimated distance and duration
 - Approved route version
+
+## 23. Pickup and Drop-off Flexibility
+
+The initial release supports three pickup/drop-off options.
+
+### Option 1: Exact Approved Stop
+- Guest selects a Host-approved route stop.
+- Pickup and drop-off must be permitted at the selected stops.
+- No additional detour is introduced.
+
+### Option 2: Nearby Pickup or Drop-off
+- Guest can request a nearby location around an approved stop.
+- The platform calculates additional distance and travel time.
+- The request must remain within configurable detour limits.
+- Host approval is required before confirming a non-standard location.
+- Both Host and Guest must see the final agreed location.
+
+### Option 3: Custom Location Request
+- Guest submits a custom pickup or drop-off request.
+- Backend evaluates route deviation and feasibility.
+- Host must explicitly approve the request.
+- The Guest must accept any revised fare or journey details.
+
+### Booking Protection
+- Confirmed bookings preserve their agreed pickup and drop-off coordinates.
+- Route changes must not silently modify confirmed bookings.
+- Any material change requires appropriate Host and Guest consent.
+- All changes must be recorded in booking event history.
+
+Exact approved stops are the default booking option.
